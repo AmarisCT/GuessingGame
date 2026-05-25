@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Guessing Game</title>
+</head>
+<body>
+
+    <h1>Guessing Game</h1>
+
+    <p id="demo"></p>
+
+    <script>
+
+        let playAgain = "yes";
+
+        while (playAgain === "yes") {
+
+            let randomNumber;
+            randomNumber = Math.floor(Math.random() * 10) + 1;
+
+            document.getElementById("demo").innerHTML = randomNumber;
+            console.log(randomNumber);
+
+            let guess;
+            let guessCount = 0;
+
+            while (guess != randomNumber) {
+
+                guess = parseInt(prompt("Guess a number between 1 and 10"));
+
+                guessCount++;
+
+                if (guess > randomNumber) {
+
+                    alert("Your guess was too high. Guess again.");
+
+                }
+                else if (guess < randomNumber) {
+
+                    alert("Your guess was too low. Guess again.");
+
+                }
+                else {
+
+                    alert("Correct! The number was " + randomNumber + ". You guessed it in " + guessCount + " guesses.");
+
+                }
+
+            }
+
+            playAgain = prompt("Do you want to play again? Type yes or no.");
+
+        }
+
+        alert("Thanks for playing!");
+
+    </script>
+
+</body>
+</html>
